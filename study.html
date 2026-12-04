@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정보처리기사 1급 학습 기록 | 사하청년창업지원센터</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f7f3; color: #172820; font: 1rem/1.6 system-ui, sans-serif; }
+    header { background: #102f24; color: white; padding-block: 1.75rem; }
+    main, .wrap { width: min(100% - 2rem, 65rem); margin-inline: auto; }
+    main { padding-block: 1.5rem 3rem; display: grid; gap: 1rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.5rem); }
+    h2 { font-size: 1.35rem; margin-bottom: .65rem; }
+    h3 { font-size: 1.05rem; }
+    p + p { margin-top: .35rem; }
+    a { color: inherit; }
+    section { background: white; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #d3ddd4; border-radius: .75rem; min-width: 0; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+    .count { font-size: 2rem; font-weight: 800; color: #215b42; }
+    form { display: grid; gap: .75rem; }
+    label { display: grid; gap: .2rem; font-weight: 650; }
+    input, button { font: inherit; padding: .45rem .7rem; border-radius: .4rem; }
+    input { min-width: 0; max-width: 100%; border: 1px solid #809589; color: inherit; }
+    button { cursor: pointer; background: #21573f; color: white; border: 1px solid #21573f; font-weight: 700; }
+    button.secondary { background: white; color: #21573f; }
+    :focus-visible { outline: 3px solid #be671e; outline-offset: 3px; }
+    small { font-size: .9rem; color: #3c5648; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { padding-block: .6rem; border-bottom: 1px solid #e1e8e1; overflow-wrap: anywhere; }
+    li:last-child { border-bottom: 0; }
+    li .row { justify-content: space-between; }
+    #feedback { color: #21573f; }
+    #feedback[data-error] { color: #9b2424; }
+  </style>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html">사하청년창업지원센터</a>
+      <h1>정보처리기사 1급 학습 기록</h1>
+      <p>4주 동안 기출 3회분 풀기</p>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+      <section aria-labelledby="progress-title">
+        <h2 id="progress-title">완료한 기출 회차</h2>
+        <p class="count" id="progress"></p>
+        <p id="period"></p>
+      </section>
+      <section aria-labelledby="review-title">
+        <h2 id="review-title">오늘 복습할 문제</h2>
+        <p id="review-empty"></p>
+        <ul id="reviews"></ul>
+      </section>
+    </div>
+    <p id="feedback" role="status" hidden></p>
+    <div class="grid">
+      <section aria-labelledby="goal-title">
+        <h2 id="goal-title">학습 목표</h2>
+        <form id="goal-form">
+          <label>목표명
+            <input name="title" value="기출 3회분 풀기" maxlength="100" required>
+          </label>
+          <label>시작일
+            <input name="start" type="date" required>
+          </label>
+          <small>시작일을 포함해 28일 동안의 학습 기록을 집계합니다.</small>
+          <div><button type="submit">목표 저장</button></div>
+        </form>
+      </section>
+      <section aria-labelledby="record-title" id="record-section">
+        <h2 id="record-title">학습 기록 추가</h2>
+        <form id="record-form">
+          <label>학습 날짜 <input name="studied" type="date" required></label>
+          <label>기출 회차 <input name="round" placeholder="예: 2025년 1회" maxlength="100" required></label>
+          <label>틀린 문제 번호 <input name="problems" placeholder="예: 3, 12, 18" aria-describedby="problem-help"></label>
+          <small id="problem-help">쉼표나 공백으로 구분하세요. 모두 맞았다면 비워 두세요.</small>
+          <label>복습 예정일 <input name="due" type="date"></label>
+          <div class="row">
+            <button id="save-record" type="submit">기록 저장</button>
+            <button id="cancel-edit" class="secondary" type="button" hidden>수정 취소</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <section aria-labelledby="history-title">
+      <h2 id="history-title">학습 기록</h2>
+      <p id="history-empty"></p>
+      <ul id="history"></ul>
+    </section>
+  </main>
+</body>
+</html>
