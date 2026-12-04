@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --cream: #f2f0eb;
   --ceramic: #edebe9;
   --brand-green: #006241;
@@ -8,9 +9,36 @@
   --mint: #d4e9e2;
   --ink: rgba(0, 0, 0, .87);
   --muted: rgba(0, 0, 0, .64);
+  --panel: #fff;
+  --field-border: #7d8b85;
+  --error: #9b2424;
+  --action-hover: #006241;
+  --action-text: #fff;
+  --feature-button-text: #006241;
+  --progress-text: #1e3932;
   --card-radius: 12px;
   --card-shadow: 0 0 .5px rgba(0, 0, 0, .14), 0 1px 1px rgba(0, 0, 0, .24);
   --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #111a17;
+  --ceramic: #182622;
+  --brand-green: #a5e3c6;
+  --action-green: #8dd7b4;
+  --house-green: #20382f;
+  --uplift-green: #b0d8c8;
+  --mint: #263f35;
+  --ink: #eff6f2;
+  --muted: #b8cbc2;
+  --panel: #1c2b26;
+  --field-border: #839b90;
+  --error: #ffabab;
+  --action-hover: #afe8cb;
+  --action-text: #122a20;
+  --progress-text: #eff6f2;
+  --card-shadow: 0 0 0 1px #364941, 0 2px 4px #00000033;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,7 +63,7 @@ a { color: inherit; text-underline-offset: .2em; }
 }
 
 .surface {
-  background: white;
+  background: var(--panel);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
 }
@@ -49,7 +77,7 @@ a { color: inherit; text-underline-offset: .2em; }
   border: 1px solid var(--action-green);
   border-radius: 50px;
   background: var(--action-green);
-  color: white;
+  color: var(--action-text);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -57,10 +85,21 @@ a { color: inherit; text-underline-offset: .2em; }
 }
 
 button[hidden] { display: none; }
-.button:hover, button:hover { background: var(--brand-green); }
+.button:hover, button:hover { background: var(--action-hover); }
 .button:active, button:active { transform: scale(.95); }
 .button.secondary, button.secondary { background: transparent; color: var(--action-green); }
 .button.secondary:hover, button.secondary:hover { background: var(--mint); }
+
+.theme-toggle {
+  flex-shrink: 0;
+  gap: .45rem;
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: .9rem;
+}
+
+.theme-toggle:hover { background: transparent; text-decoration: underline; }
 
 @media (prefers-reduced-motion: no-preference) {
   .button, button { transition: background-color .2s ease, transform .2s ease; }

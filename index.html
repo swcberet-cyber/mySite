@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="사하청년창업지원센터의 교육 및 컨설팅 사업과 안드로이드 앱 개발 입문 교재의 핵심 내용을 소개합니다.">
   <title>사하청년창업지원센터</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="theme.css">
   <style>
     .site-header {
-      background: white;
+      background: var(--panel);
       box-shadow: 0 1px 3px #0000001a, 0 2px 2px #0000000f, 0 0 2px #00000012;
       position: relative;
     }
@@ -21,7 +22,7 @@
       min-height: clamp(4rem, 8vw, 6.2rem);
       padding-block: .5rem;
     }
-    .brand { color: var(--house-green); font-weight: 700; text-decoration: none; }
+    .brand { color: var(--brand-green); font-weight: 700; text-decoration: none; }
     nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.75rem, 2vw, 1.5rem); }
     nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; text-decoration: none; }
     nav a:hover { color: var(--brand-green); text-decoration: underline; }
@@ -40,8 +41,8 @@
     .study-feature { --focus-color: white; display: grid; align-content: center; background: var(--house-green); color: white; }
     .study-feature h2 { margin: 0; }
     .study-feature p { color: #e5efeb; }
-    .study-feature .button { justify-self: start; background: white; color: var(--brand-green); border-color: white; }
-    .study-feature .button:hover { background: var(--mint); }
+    .study-feature .button { justify-self: start; background: white; color: var(--feature-button-text); border-color: white; }
+    .study-feature .button:hover { background: #d4e9e2; }
     h2 { margin-bottom: 1.5rem; font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 500; }
     .services {
       display: grid;
@@ -87,6 +88,7 @@
         <a href="study.html">자격증 학습</a>
         <a href="#contact">센터 정보</a>
       </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden></button>
     </div>
   </header>
   <main id="home">
