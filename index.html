@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>환영합니다</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: #edf2ff;
+      color: #19233d;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 27rem);
+      padding: clamp(1.5rem, 6vw, 3rem);
+      background: white;
+      border: 1px solid #d8e1f6;
+      border-radius: 1.5rem;
+      box-shadow: 0 1rem 3rem #243c7220;
+    }
+    h1 { margin: 0 0 1.5rem; font-size: 2rem; }
+    form { display: grid; gap: 0.65rem; }
+    label { font-weight: 650; }
+    input, button { font: inherit; border-radius: 0.65rem; padding: 0.75rem 1rem; }
+    input { width: 100%; border: 1px solid #7c8aa8; }
+    button { border: 0; background: #2847b8; color: white; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1e3691; }
+    :focus-visible { outline: 3px solid #385de4; outline-offset: 3px; }
+    #greeting { margin: 1.25rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+    #greeting:empty { margin: 0; }
+    #error { margin: 0; color: #a52736; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>환영합니다</h1>
+    <form id="greeting-form">
+      <label for="name">이름</label>
+      <input id="name" name="name" autocomplete="given-name" aria-describedby="error" required>
+      <p id="error" role="alert" hidden></p>
+      <button type="submit">인사 받기</button>
+    </form>
+    <p id="greeting" role="status"></p>
+  </main>
+  <script>
+    const form = document.querySelector('#greeting-form');
+    const nameInput = document.querySelector('#name');
+    const error = document.querySelector('#error');
+    const greeting = document.querySelector('#greeting');
+
+    nameInput.addEventListener('input', () => {
+      error.hidden = true;
+      error.textContent = '';
+      nameInput.removeAttribute('aria-invalid');
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        greeting.textContent = '';
+        error.hidden = false;
+        error.textContent = '이름을 입력해 주세요.';
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.focus();
+        return;
+      }
+
+      greeting.textContent = `${name} 님 어서오세요`;
+    });
+  </script>
+</body>
+</html>
