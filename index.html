@@ -5,89 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="사하청년창업지원센터의 교육 및 컨설팅 사업과 안드로이드 앱 개발 입문 교재의 핵심 내용을 소개합니다.">
   <title>사하청년창업지원센터</title>
+  <link rel="stylesheet" href="theme.css">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f5f7f3;
-      color: #172820;
-      font: 1rem/1.65 system-ui, "Malgun Gothic", sans-serif;
-      word-break: keep-all;
+    .site-header {
+      background: white;
+      box-shadow: 0 1px 3px #0000001a, 0 2px 2px #0000000f, 0 0 2px #00000012;
+      position: relative;
     }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid #be671e; outline-offset: 5px; }
-    a:hover { text-decoration-thickness: 2px; }
-    h1, h2, h3, p, dl, dd { margin: 0; }
-    h1, h2, h3 { line-height: 1.2; letter-spacing: -0.045em; }
-    .container { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
     .site-header .container {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.75rem 2rem;
-      padding-block: 1rem;
+      gap: .5rem 2rem;
+      min-height: clamp(4rem, 8vw, 6.2rem);
+      padding-block: .5rem;
     }
-    .brand { font-weight: 800; text-decoration: none; }
-    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    nav a { text-underline-offset: 0.25em; }
-    .hero {
-      padding-block: clamp(4rem, 11vw, 9rem);
-      background: radial-gradient(ellipse at 80% 0%, #285b45, transparent 55%), #102f24;
-      color: #fff;
+    .brand { color: var(--house-green); font-weight: 700; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.75rem, 2vw, 1.5rem); }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; text-decoration: none; }
+    nav a:hover { color: var(--brand-green); text-decoration: underline; }
+    section { padding-block: clamp(2.5rem, 6vw, 4rem); }
+    .hero .container {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: stretch;
+      gap: 1rem;
     }
-    .hero h1 {
-      font-size: clamp(2.1rem, 6.8vw, 5.5rem);
-      overflow-wrap: anywhere;
-    }
-    .hero p { margin-block: 1.25rem 2rem; color: #e1efe6; font-size: clamp(1rem, 2.5vw, 1.35rem); }
-    .button {
-      display: inline-block;
-      padding: 0.65rem 1.15rem;
-      border-radius: 0.35rem;
-      background: #ddf4a8;
-      color: #172820;
-      font-weight: 750;
-      text-decoration: none;
-    }
-    .button:hover { background: #ecffd1; }
-    section { padding-block: clamp(2.75rem, 7vw, 5.5rem); }
-    h2 { margin-bottom: 1.5rem; font-size: clamp(1.7rem, 4vw, 2.75rem); }
+    .hero-intro, .study-feature { padding: clamp(1.5rem, 4.5vw, 3.5rem); }
+    .hero-intro { background: var(--mint); }
+    .hero h1 { color: var(--brand-green); font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 600; overflow-wrap: anywhere; }
+    .hero p { margin-block: .85rem 1.5rem; }
+    .hero-intro p { font-size: clamp(1rem, 2vw, 1.2rem); }
+    .study-feature { --focus-color: white; display: grid; align-content: center; background: var(--house-green); color: white; }
+    .study-feature h2 { margin: 0; }
+    .study-feature p { color: #e5efeb; }
+    .study-feature .button { justify-self: start; background: white; color: var(--brand-green); border-color: white; }
+    .study-feature .button:hover { background: var(--mint); }
+    h2 { margin-bottom: 1.5rem; font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 500; }
     .services {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
       gap: 1rem;
     }
-    .services article {
-      padding: clamp(1.25rem, 3vw, 2rem);
-      border: 1px solid #d3ddd4;
-      border-top: 4px solid #428263;
-      border-radius: 0.55rem;
-      background: #fff;
-    }
-    h3 { margin-bottom: 0.5rem; font-size: 1.4rem; }
-    #textbook { border-top: 1px solid #d3ddd4; }
+    .services article { padding: clamp(1.25rem, 3vw, 2rem); }
+    h3 { margin-bottom: .5rem; color: var(--brand-green); font-size: 1.25rem; }
+    #textbook { background: var(--ceramic); }
     .textbook-intro { max-width: 46rem; margin-bottom: 1.5rem; }
     .textbook-topics {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-      gap: 1rem 2.5rem;
+      gap: 1.5rem 2.5rem;
       margin: 0;
       padding-inline-start: 1.65rem;
     }
-    .textbook-topics li::marker { color: #285b45; font-weight: 750; }
-    .textbook-topics h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
-    .textbook-source { margin-top: 1.75rem; color: #3c5648; }
-    #contact { background: #e6ede5; }
+    .textbook-topics li::marker { color: var(--brand-green); font-weight: 700; }
+    .textbook-topics h3 { font-size: 1.125rem; margin-bottom: .25rem; }
+    .textbook-source { margin-top: 1.75rem; color: var(--muted); }
     .details {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
       gap: 1.25rem;
     }
-    dt { font-weight: 750; }
-    dd { margin-top: 0.25rem; overflow-wrap: anywhere; }
-    dd a { text-underline-offset: 0.2em; }
-    footer { padding-block: 1.25rem; border-top: 1px solid #d3ddd4; }
+    dt { color: var(--uplift-green); font-weight: 700; }
+    dd { margin-top: .25rem; overflow-wrap: anywhere; }
+    dd a { color: var(--brand-green); }
+    footer { padding-block: 1.5rem; background: var(--house-green); color: white; }
+
+    @media (max-width: 47.99rem) {
+      .hero .container { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -105,62 +92,71 @@
   <main id="home">
     <section class="hero" aria-labelledby="page-title">
       <div class="container">
-        <h1 id="page-title">사하청년창업지원센터</h1>
-        <p>청년 창업을 위한 교육과 컨설팅</p>
-        <a class="button" href="mailto:swcpark@dau.ac.kr">이메일 문의</a>
+        <div class="hero-intro surface">
+          <h1 id="page-title">사하청년<wbr>창업지원센터</h1>
+          <p>청년 창업을 위한 교육과 컨설팅</p>
+          <a class="button" href="mailto:swcpark@dau.ac.kr">이메일 문의</a>
+        </div>
+        <div class="study-feature surface">
+          <h2>정보처리기사 1급 학습</h2>
+          <p>4주 목표를 세우고 기출 풀이와 복습 일정을 기록하세요.</p>
+          <a class="button" href="study.html">학습 기록 열기</a>
+        </div>
       </div>
     </section>
     <section id="services" class="container" aria-labelledby="services-title">
       <h2 id="services-title">주요 사업</h2>
       <div class="services">
-        <article>
+        <article class="surface">
           <h3>교육</h3>
           <p>청년 창업에 필요한 지식과 역량을 기르는 교육을 제공합니다.</p>
         </article>
-        <article>
+        <article class="surface">
           <h3>컨설팅</h3>
           <p>창업을 준비하며 마주하는 고민과 과제를 함께 살펴봅니다.</p>
         </article>
       </div>
     </section>
-    <section id="textbook" class="container" aria-labelledby="textbook-title">
-      <h2 id="textbook-title">교육 자료 · 알기 쉬운 안드로이드 앱 기초</h2>
-      <p class="textbook-intro">안드로이드 앱 개발을 처음 배우는 사람을 위한 Java 기반 실습 교재입니다. Android Studio 설정부터 화면 구성, 사용자 입력 처리, 공공데이터를 활용한 앱 제작까지 단계별로 다룹니다.</p>
-      <ol class="textbook-topics">
-        <li>
-          <h3>개발 환경 설정</h3>
-          <p>Android Studio와 Android SDK를 설정하고 에뮬레이터나 실제 기기에서 앱을 실행합니다.</p>
-        </li>
-        <li>
-          <h3>앱 구조와 화면 구성</h3>
-          <p>프로젝트 구조와 주요 구성 요소를 살펴보고 View와 레이아웃으로 화면을 구성합니다.</p>
-        </li>
-        <li>
-          <h3>사용자 입력 처리</h3>
-          <p>이벤트 리스너를 사용해 버튼 클릭과 같은 사용자 동작에 앱이 반응하도록 구현합니다.</p>
-        </li>
-        <li>
-          <h3>메뉴와 대화상자</h3>
-          <p>상황에 맞는 메뉴를 선택하고 확인, 입력, 날짜와 시간 선택에 쓰이는 대화상자를 만듭니다.</p>
-        </li>
-        <li>
-          <h3>애니메이션</h3>
-          <p>뷰, 프레임, 속성 애니메이션의 차이를 배우고 XML과 Java로 화면 요소의 움직임을 구현합니다.</p>
-        </li>
-        <li>
-          <h3>액티비티와 인텐트</h3>
-          <p>화면의 생명주기와 상태 관리 방법을 익히고 인텐트로 화면을 전환하거나 데이터를 전달합니다.</p>
-        </li>
-        <li>
-          <h3>목록과 어댑터</h3>
-          <p>어댑터를 사용해 데이터를 ListView에 표시하고 목록 항목의 클릭을 처리합니다.</p>
-        </li>
-        <li>
-          <h3>공공데이터 연동 실습</h3>
-          <p>공공데이터 Open API로 유기동물 정보를 조회해 목록에 표시하고 로딩, 오류, 조회 결과가 없는 상태를 처리합니다.</p>
-        </li>
-      </ol>
-      <p class="textbook-source">출처 · 박경훈, 주동현, 김영준, <cite>알기 쉬운 안드로이드 앱 기초</cite>, 라임하우스, 2025. 과학기술정보통신부와 정보통신기획평가원이 지원한 SW중심대학사업의 결과물입니다.</p>
+    <section id="textbook" aria-labelledby="textbook-title">
+      <div class="container">
+        <h2 id="textbook-title">교육 자료 · 알기 쉬운 안드로이드 앱 기초</h2>
+        <p class="textbook-intro">안드로이드 앱 개발을 처음 배우는 사람을 위한 Java 기반 실습 교재입니다. Android Studio 설정부터 화면 구성, 사용자 입력 처리, 공공데이터를 활용한 앱 제작까지 단계별로 다룹니다.</p>
+        <ol class="textbook-topics">
+          <li>
+            <h3>개발 환경 설정</h3>
+            <p>Android Studio와 Android SDK를 설정하고 에뮬레이터나 실제 기기에서 앱을 실행합니다.</p>
+          </li>
+          <li>
+            <h3>앱 구조와 화면 구성</h3>
+            <p>프로젝트 구조와 주요 구성 요소를 살펴보고 View와 레이아웃으로 화면을 구성합니다.</p>
+          </li>
+          <li>
+            <h3>사용자 입력 처리</h3>
+            <p>이벤트 리스너를 사용해 버튼 클릭과 같은 사용자 동작에 앱이 반응하도록 구현합니다.</p>
+          </li>
+          <li>
+            <h3>메뉴와 대화상자</h3>
+            <p>상황에 맞는 메뉴를 선택하고 확인, 입력, 날짜와 시간 선택에 쓰이는 대화상자를 만듭니다.</p>
+          </li>
+          <li>
+            <h3>애니메이션</h3>
+            <p>뷰, 프레임, 속성 애니메이션의 차이를 배우고 XML과 Java로 화면 요소의 움직임을 구현합니다.</p>
+          </li>
+          <li>
+            <h3>액티비티와 인텐트</h3>
+            <p>화면의 생명주기와 상태 관리 방법을 익히고 인텐트로 화면을 전환하거나 데이터를 전달합니다.</p>
+          </li>
+          <li>
+            <h3>목록과 어댑터</h3>
+            <p>어댑터를 사용해 데이터를 ListView에 표시하고 목록 항목의 클릭을 처리합니다.</p>
+          </li>
+          <li>
+            <h3>공공데이터 연동 실습</h3>
+            <p>공공데이터 Open API로 유기동물 정보를 조회해 목록에 표시하고 로딩, 오류, 조회 결과가 없는 상태를 처리합니다.</p>
+          </li>
+        </ol>
+        <p class="textbook-source">출처 · 박경훈, 주동현, 김영준, <cite>알기 쉬운 안드로이드 앱 기초</cite>, 라임하우스, 2025. 과학기술정보통신부와 정보통신기획평가원이 지원한 SW중심대학사업의 결과물입니다.</p>
+      </div>
     </section>
     <section id="contact" aria-labelledby="contact-title">
       <div class="container">
